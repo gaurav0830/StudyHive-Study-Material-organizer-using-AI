@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    @apply bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300;
+  }
+
+  @font-face {
+    font-family: "CustomFonts"; /* Replace with your font name */
+    src: url("assets/fonts/AbrilFatface-Regular.ttf") format("truetype");
+    font-weight: bolder;
+    font-style: normal;
+  }
+
+@font-face {
+    font-family: "CustomFontSmall"; /* Replace with your font name */
+    src: url("assets/fonts/BreeSerif-Regular.ttf") format("truetype");
+    font-weight: bolder;
+    font-style: normal;
+  }

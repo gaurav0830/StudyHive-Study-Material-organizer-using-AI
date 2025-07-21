@@ -2,10 +2,10 @@
 import { cn } from "../utils/cn";
 import { Link } from "react-router-dom";
 import React, { useState, createContext, useContext } from "react";
-import { AnimatePresence, motion } from "framer-motion"; // ✅ Fixed import
+import { AnimatePresence, motion } from "framer-motion";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 
-// ✅ Sidebar Context
+// Sidebar Context
 const SidebarContext = createContext(undefined);
 
 const useSidebar = () => {
@@ -16,7 +16,7 @@ const useSidebar = () => {
   return context;
 };
 
-// ✅ SidebarProvider Component
+// SidebarProvider Component
 const SidebarProvider = ({ children, open: openProp, setOpen: setOpenProp, animate = true }) => {
   const [openState, setOpenState] = useState(false);
   const open = openProp ?? openState;
@@ -29,14 +29,14 @@ const SidebarProvider = ({ children, open: openProp, setOpen: setOpenProp, anima
   );
 };
 
-// ✅ Sidebar Component
+// Sidebar Component
 const Sidebar = ({ children, open, setOpen, animate }) => (
   <SidebarProvider open={open} setOpen={setOpen} animate={animate}>
     {children}
   </SidebarProvider>
 );
 
-// ✅ SidebarBody Component
+// SidebarBody Component
 const SidebarBody = (props) => (
   <>
     <DesktopSidebar {...props} />
@@ -44,13 +44,13 @@ const SidebarBody = (props) => (
   </>
 );
 
-// ✅ DesktopSidebar Component
+// DesktopSidebar Component
 const DesktopSidebar = ({ className, children, ...props }) => {
   const { open, setOpen, animate } = useSidebar();
   return (
     <motion.div
       className={cn(
-        "h-full px-4 py-4 hidden md:flex md:flex-col bg-neutral-300  dark:bg-neutral-950 dark:border-0 w-[300px] shrink-0",
+        "h-full px-4 py-4 hidden md:flex md:flex-col bg-gray-100 dark:bg-neutral-950  w-[300px] shrink-0",
         className
       )}
       animate={{
@@ -65,12 +65,12 @@ const DesktopSidebar = ({ className, children, ...props }) => {
   );
 };
 
-// ✅ MobileSidebar Component
+// MobileSidebar Component
 const MobileSidebar = ({ className, children, ...props }) => {
   const { open, setOpen } = useSidebar();
   return (
-    <div className="h-10 px-4 py-4 flex flex-row md:hidden items-center justify-between bg-neutral-100 dark:bg-neutral-950 w-full" {...props}>
-      <div className="flex justify-end z-20 w-full">
+    <div className="h-10 px-4 py-4 flex flex-row md:hidden items-center justify-between bg-[#6F1AB6] dark:bg-neutral-950 w-full" {...props}>
+      <div className="flex justify-end z-20 w-full cursor-pointer">
         <IconMenu2 className="text-neutral-800 dark:text-neutral-200" onClick={() => setOpen(!open)} />
       </div>
       <AnimatePresence>
@@ -80,9 +80,9 @@ const MobileSidebar = ({ className, children, ...props }) => {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "-100%", opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className={cn("fixed h-full w-full inset-0 bg-white dark:bg-neutral-900 p-10 z-[100] flex flex-col justify-between", className)}
+            className={cn("fixed h-full w-full inset-0 bg-[#6F1AB6] dark:bg-neutral-900 p-10 z-[100] flex flex-col justify-between", className)}
           >
-            <div className="absolute right-10 top-10 z-50 text-neutral-800 dark:text-neutral-200" onClick={() => setOpen(!open)}>
+            <div className="absolute right-10 top-10 z-50 text-neutral-800 dark:text-neutral-200 cursor-pointer" onClick={() => setOpen(!open)}>
               <IconX />
             </div>
             {children}
@@ -93,7 +93,7 @@ const MobileSidebar = ({ className, children, ...props }) => {
   );
 };
 
-// ✅ SidebarLink Component
+// SidebarLink Component
 const SidebarLink = ({ link, className, ...props }) => {
   const { open, animate } = useSidebar();
   return (
@@ -104,7 +104,7 @@ const SidebarLink = ({ link, className, ...props }) => {
           display: animate ? (open ? "inline-block" : "none") : "inline-block",
           opacity: animate ? (open ? 1 : 0) : 1,
         }}
-        className="text-neutral-700 dark:text-neutral-200 text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0"
+        className="text-[#6F1AB6] dark:text-neutral-200 text-sm font-scustoms group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0"
       >
         {link.label}
       </motion.span>
@@ -112,5 +112,4 @@ const SidebarLink = ({ link, className, ...props }) => {
   );
 };
 
-// ✅ **Fixed Export Statement**
 export { SidebarProvider, useSidebar, Sidebar, SidebarBody, SidebarLink, DesktopSidebar, MobileSidebar };

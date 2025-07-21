@@ -1,26 +1,45 @@
-import React from "react";
+import React,{useState,useEffect} from "react";
+import axios from "axios";
+import { motion } from "framer-motion";
+import SiteBrand from "../context/SiteBrand";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
-import Logoicon from "../assets/images/logo-studyhive.png"
+import Logoicon from "../assets/images/logo-studyhive.png";
 
+// This will show the logo + title
 export const Logo = () => {
   return (
-    <Link to="/" className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black">
-      <div className="h-5 w-6 ">
-        <img src={Logoicon} alt="logo"/>
-      </div>
-      <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-bold text-yellow-500">
-        StudyHive
-      </motion.span>
-    </Link>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="z-20">
+      <SiteBrand />
+    </motion.div>
   );
 };
 
+// This shows only the icon (no title)
 export const LogoIcon = () => {
+  const [logoPath, setLogoPath] = useState(null);
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:6005/api/settings", { withCredentials: true })
+      .then((res) => {
+        setLogoPath(res.data?.logo || null);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch logo:", err);
+      });
+  }, []);
   return (
-    <Link to="/" className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black">
-      <div className="h-10 w-11 ">
-        <img src={Logoicon} alt="logo"/>
+     <Link to="/" className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black">
+      <div className="h-10 w-11">
+        <img
+          src={
+            logoPath
+              ? `http://localhost:6005${logoPath}`
+              : "/default-logo.svg" // fallback if logo is not set
+          }
+          alt="logo"
+          className="object-cover w-full h-full"
+        />
       </div>
     </Link>
   );

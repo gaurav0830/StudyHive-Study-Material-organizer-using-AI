@@ -1,110 +1,118 @@
-import React from 'react'
-import Navbar from './Navbar'
-import { Link } from 'react-router-dom'
-import File from "../assets/images/file.png"
-import Loc from "../assets/images/location.png"
-import Notes from "../assets/images/notes.png"
-import Pin from "../assets/images/pin (1).png"
-import ScrollReveal from "../context/ScrollReveal";
-import {InfiniteMovingCardsDemo} from '../Components/InfiniteMovingCardsDemo'
-import FeatureSection from "../Home/Section4"
-import ContactForm from "../Home/Section5"
-import Footer from "../Home/Footer"
+import React, { useState, useEffect } from "react";
+import Navbar from "./Navbar";
+import { Link } from "react-router-dom";
+import axios from "axios";
+import InfiniteMovingCardsDemo from "../Components/InfiniteMovingCardsDemo";
+import FeatureSection from "../Home/Section4";
+import Section2 from "../Home/section2";
+import Footer from "../Home/Footer";
 import { TextGenerateEffect } from "../Home/text-generate-effect";
+import { cn } from "../utils/cn";
 
 const Home = () => {
-  const words = ` Stay organized, study smarter, and excel in your academics with StudyHive.Manage your notes, PDFs, and presentations effortlessly — with powerful search, AI-powered summaries, and seamless collaboration tools.`;
+  const [userData, setUserData] = useState(null);
+
+  const getUser = async () => {
+    try {
+      const response = await axios.get("http://localhost:6005/login/success", {
+        withCredentials: true,
+      });
+
+      setUserData(response.data.user);
+
+      if (response.data?.user?._id) {
+        localStorage.setItem("userId", response.data.user._id);
+      }
+    } catch (error) {
+      console.log(
+        "User not logged in or session expired:",
+        error?.response?.data?.message || error.message
+      );
+    }
+  };
+
+  useEffect(() => {
+    getUser();
+  }, []);
+
+  const isLoggedIn = !!userData;
+
   return (
-    <div className='font-scustoms '>
+    <div className="font-scustoms">
       <Navbar />
-      <>
-      <ScrollReveal>
-      <div className="flex flex-col items-center justify-center h-screen  text-center px-6">
-        <h1 className="text-4xl md:text-5xl font-bold  font-customs ">
-          <span className="text-yellow-500 ">StudyHive</span>: Your Ultimate <br />
-          <span >Study Material Organizer</span>
-        </h1>
-      
-      <div className="text-gray-500 mt-2 max-w-2xl text-lg font-scustoms">
-      <TextGenerateEffect words={words} />
-      </div>
-     
-      <Link
-        to="/get-started"
-        className="mt-6 px-6 py-3 bg-yellow-500 text-black font-semibold text-lg border-[3px] border-black dark:border-white rounded-md hover:shadow-[4px_4px_0px_#000000] transition-shadow duration-300"
-      >
-        Get Started Now
-      </Link>
 
-      <p className="mt-4 text-gray-500">
-        Already have an account?{" "}
-        <Link to="/login" className="font-semibold text-blue-800 hover:underline">
-          Log in
-        </Link>
-      </p>
-    </div>
-    </ScrollReveal>
-    </>
-    <InfiniteMovingCardsDemo />
+      {/* Hero Section with background and heading */}
+      <div className="relative h-screen w-full overflow-hidden bg-white dark:bg-black">
+        {/* Grid Background */}
+        <div
+          className={cn(
+            "absolute inset-0 z-0",
+            "[background-size:40px_40px]",
+            "[background-image:linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)]",
+            "dark:[background-image:linear-gradient(to_right,#262626_1px,transparent_1px),linear-gradient(to_bottom,#262626_1px,transparent_1px)]"
+          )}
+        />
 
-    {/*section 2*/}
-    <section className="py-16 px-6 ">
-      <ScrollReveal>
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 text-left">
-        
-        <div className="flex flex-col items-start">
-          <img src={Loc} alt='location' width="70px" height="70px"/>
-          <h3 className="text-xl font-bold mt-4 font-customs">Access Anywhere, Anytime</h3>
-          <p className="text-gray-500 mt-2 font-scustoms">
-            Sync your study materials across all your devices—whether it’s notes, PDFs, or presentations.
-          </p>
+        {/* Radial Mask */}
+        <div className="pointer-events-none absolute inset-0 z-0 bg-white dark:bg-black [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
+
+        {/* Title Content */}
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
+          <h1 className="text-4xl md:text-5xl font-bold font-customs text-[#6F1AB6] dark:text-white">
+            <span className="dark:text-[#6F1AB6] text-neutral-900">
+              StudyHive
+            </span>
+            : Your Ultimate <br />
+            <span>Study Material Organizer Using AI</span>
+          </h1>
         </div>
 
-        <div className="flex flex-col items-start">
-          <img src={Pin} alt='Pin' width="70px" height="70px"/>
-          <h3 className="text-xl font-bold mt-4 font-customs">All-in-One Study Hub</h3>
-          <p className="text-gray-500 mt-2 font-scustoms">
-          Store and manage notes, lecture recordings, PDFs, and reference documents effortlessly.
-          </p>
-        </div>
+        {/* Bottom Banner Overlay */}
+        <div className="absolute bottom-8 w-full z-20 px-4">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            {/* Left Arrow */}
+            <div
+              className="text-3xl md:text-4xl text-neutral-900 dark:text-white cursor-pointer hover:scale-110 transition-transform"
+              onClick={() => {
+                const section = document.getElementById("features");
+                if (section) {
+                  section.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
+            >
+              ↓
+            </div>
 
-        <div className="flex flex-col items-start">
-          <img src={Notes} alt='Notes' width="70px" height="70px"/>
-          <h3 className="text-xl font-bold mt-4 font-customs">Find Notes Instantly</h3>
-          <p className="text-gray-500 mt-2 font-scustoms">
-            Powerful search and filtering help you retrieve study materials quickly.
-          </p>
-        </div>
+            {/* Subheading Text */}
+            <div className="text-center md:text-left text-sm sm:text-base text-neutral-900 dark:text-gray-300 max-w-3xl flex-1">
+              <p className="font-scustoms">
+                Stay organized, study smarter, and excel in your academics with
+                StudyHive. Manage your notes, PDFs, and presentations
+                effortlessly — with powerful search, AI-powered summaries, and
+                seamless collaboration tools.
+              </p>
+            </div>
 
-        <div className="flex flex-col items-start py-6">
-          <img src={File} alt='File' width="70px" height="70px"/>
-          <h3 className="text-xl font-bold mt-4 font-customs">AI-Powered Summaries</h3>
-          <p className="text-gray-500 mt-2 font-scustoms">
-            Let StudyHive summarize your notes and PDFs for quick revision. Get key insights without reading lengthy documents.
-          </p>
+            {/* Buttons */}
+            <div className="flex flex-col md:flex-row gap-4 items-center md:items-start">
+              <Link
+                to="/dashboard"
+                className="bg-neutral-900 dark:bg-white text-white dark:text-black font-mono px-6 py-2 rounded-full border border-white flex items-center justify-center gap-2"
+              >
+                Get Started Now <span>↗</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-      </ScrollReveal>
-    </section>
-    
-          <FeatureSection />
-          <ContactForm />
-          <Footer />
 
+      {/* Remaining Sections */}
+      <Section2 />
+      <InfiniteMovingCardsDemo />
+      <FeatureSection />
+      <Footer />
     </div>
+  );
+};
 
-  
-
-
-  )
-}
-
-export default Home
-
-// #ffffff [white]
-//#e5e5e5 → Light Gray
-// #fca311 → Bright Orange
-// #14213d → Dark Blue (Navy)
-// #000000 → Black
-// #7B7777 → Medium Gray
-// #1b263b → Deep Blue (Almost Midnight Blue)
+export default Home;

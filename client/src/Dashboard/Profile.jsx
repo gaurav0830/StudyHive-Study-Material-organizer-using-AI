@@ -5,7 +5,6 @@ import axios from "axios";
 const Profile = () => {
   const [userData, setUserData] = useState(null);
 
-  // Fetch User Data from the Database
   const getUser = async () => {
     try {
       const response = await axios.get("http://localhost:6005/login/success", {
@@ -18,7 +17,6 @@ const Profile = () => {
     }
   };
 
-  
   useEffect(() => {
     getUser();
   }, []);
@@ -28,15 +26,19 @@ const Profile = () => {
       {userData ? (
         <SidebarLink
           link={{
-            label: userData.displayName, // Display user name from DB
+            label: userData.displayName,
             href: "#",
             icon: (
               <img
-                src={userData.image || "https://via.placeholder.com/50"} // Default avatar if missing
+                src={userData.image || "https://via.placeholder.com/50"}
                 className="h-7 w-7 rounded-full"
                 width={50}
                 height={50}
                 alt="User Avatar"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = "/images/gamer.png";
+                }}
               />
             ),
           }}

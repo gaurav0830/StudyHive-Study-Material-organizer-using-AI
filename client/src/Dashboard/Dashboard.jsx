@@ -1,22 +1,25 @@
 import React, { useEffect, useCallback, useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,useLocation } from "react-router-dom";
 import { Sidebar, SidebarBody, SidebarLink } from "../context/sidebar";
-import { IconArrowLeft, IconBrandTabler, IconSettings, IconUserBolt } from "@tabler/icons-react";
+import { IconArrowLeft, IconBrandTabler, IconStar, IconFile, IconBrain,IconStarFilled,IconUsers } from "@tabler/icons-react";
 import { cn } from "../utils/cn";
 import Profile from "./Profile";
 import Logo, { LogoIcon } from "./Logo";
-import MainContent from "./MainContent";
+import MainContent from "./MainContent/MainContent";
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [open, setOpen] = useState(false);
 
   const links = [
-    { label: "Dashboard", href: "#", icon: <IconBrandTabler className="h-5 w-5 text-neutral-700 dark:text-neutral-200" /> },
-    { label: "Profile", href: "#", icon: <IconUserBolt className="h-5 w-5 text-neutral-700 dark:text-neutral-200" /> },
-    { label: "Settings", href: "#", icon: <IconSettings className="h-5 w-5 text-neutral-700 dark:text-neutral-200" /> },
-    { label: "Logout", href: "#", icon: <IconArrowLeft className="h-5 w-5 text-neutral-700 dark:text-neutral-200" /> },
+    { label: "Dashboard", href: "#", icon: <IconBrandTabler className="h-5 w-5 text-[#6F1AB6]" /> },
+    { label: "My Docs", href: "/documents", icon: <IconFile className="h-5 w-5 text-[#6F1AB6]" /> },
+    { label: "Starred", href: "/starred", icon:location.pathname === "/starred" ? (<IconStarFilled className="h-5 w-5 text-[#6F1AB6]" />) : (<IconStar className="h-5 w-5 text-[#6F1AB6]" />)},
+    { label: "Shared with me", href: "/sharewithme", icon: <IconUsers   className="h-5 w-5 text-[#6F1AB6]" /> },
+    { label: "AI Summarization", href: "/aisummarize", icon: <IconBrain  className="h-5 w-5 text-[#6F1AB6]" /> },
+    { label: "Back", href: "/", icon: <IconArrowLeft className="h-5 w-5 text-[#6F1AB6]" /> },
   ];
 
   const getUser = useCallback(async () => {
@@ -33,7 +36,7 @@ const Dashboard = () => {
   }, [getUser]);
 
   return (
-    <div className={cn("mx-auto flex w-full h-screen flex-1 flex-col overflow-hidden rounded-md bg-gray-100 dark:bg-neutral-900")}>
+    <div className="flex flex-col md:flex-row w-full h-screen overflow-hidden bg-gray-100 dark:bg-neutral-900">
       <Sidebar open={open} setOpen={setOpen}>
         <SidebarBody className="justify-between gap-10">
           <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto">
@@ -47,6 +50,8 @@ const Dashboard = () => {
           <Profile />
         </SidebarBody>
       </Sidebar>
+      
+      {/* Main content always visible */}
       <MainContent />
     </div>
   );
